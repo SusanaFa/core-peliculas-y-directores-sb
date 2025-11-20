@@ -34,9 +34,9 @@ public class ControladorPeliculas {
 
 	@GetMapping("/peliculas/{nombre}")
 	public String obtenerPeliculas(@PathVariable String nombre) {
-		System.out.println(nombre + " = PathVariable"); 
+		System.out.println(nombre + " = PathVariable");
 		for (String pelicula : listaPeliculas.keySet()) {
-			if (pelicula.equalsIgnoreCase(nombre)){
+			if (pelicula.equalsIgnoreCase(nombre)) {
 				String director = listaPeliculas.get(pelicula);
 				System.out.println(director);
 				return "Pelicula: " + pelicula + " Director: " + director;
@@ -44,29 +44,26 @@ public class ControladorPeliculas {
 		}
 		return "La pelicula no se encuentra en nuestra lista.";
 	}
-	
-	
+
 	@GetMapping("/peliculas/director/{nombre}")
-    public String obtenerPeliculasPorDirector(@PathVariable String nombre) {
+	public String obtenerPeliculasPorDirector(@PathVariable String nombre) {
 		System.out.println(nombre + " = PathVariable");
 		String resultado = "";
 		boolean encontrado = false;
-		
-		for(String pelicula: listaPeliculas.keySet()) {
-		String director = listaPeliculas.get(pelicula);
-		
-		if(director.equalsIgnoreCase(nombre)) {
-			resultado += pelicula + "<br>";
-			encontrado = true;
-		
-		}
-		}
-if(!encontrado) {
-	return "No contamos con peliculas de ese director en nuestra lista de peliculas";
-}
 
-return "Peliculas de " + nombre + "<br>" + resultado;
+		for (String pelicula : listaPeliculas.keySet()) {
+			String director = listaPeliculas.get(pelicula);
+
+			if (director.equalsIgnoreCase(nombre)) {
+				resultado += pelicula + "<br>";
+				encontrado = true;
+
+			}
+		}
+		if (!encontrado) {
+			return "No contamos con peliculas de ese director en nuestra lista de peliculas";
+		}
+
+		return "Peliculas de " + nombre + "<br>" + resultado;
 	}
 }
-
-
